@@ -1,0 +1,22 @@
+<div class="login-container">
+      <div class="glass-panel login-card fade-in">
+        <h2><app-icon name="calendar-clock" size="24"></app-icon> VFS AutoBooking</h2>
+        <p class="subtitle">Sign in to your account</p>
+        
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" class="input-field" [(ngModel)]="credentials.username" name="username" required>
+          </div>
+          
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="input-field" [(ngModel)]="credentials.password" name="password" required>
+          </div>
+          
+          <button type="submit" class="btn btn-primary login-btn" [disabled]="!loginForm.form.valid || isLoading">
+            {{ isLoading ? 'Signing In...' : 'Sign In' }}
+          </button>
+        </form>
+      </div>
+    </div>

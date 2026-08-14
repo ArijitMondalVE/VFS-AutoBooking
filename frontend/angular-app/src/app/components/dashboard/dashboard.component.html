@@ -1,0 +1,32 @@
+<div class="dashboard fade-in">
+      <header class="page-header">
+        <h1>Dashboard</h1>
+        <p>Overview of system activity and pending tasks.</p>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card glass-panel">
+          <div class="stat-icon"><app-icon name="settings" size="24"></app-icon></div>
+          <div class="stat-content">
+            <h3>Active Jobs</h3>
+            <div class="value">{{ activeJobs }}</div>
+          </div>
+        </div>
+        
+        <div class="stat-card glass-panel warning" [class.pulse]="pendingInterventions > 0">
+          <div class="stat-icon"><app-icon name="shield-alert" size="24"></app-icon></div>
+          <div class="stat-content">
+            <h3>Pending Interventions</h3>
+            <div class="value">{{ pendingInterventions }}</div>
+          </div>
+        </div>
+        
+        <div class="stat-card glass-panel success">
+          <div class="stat-icon"><app-icon name="check-circle" size="24"></app-icon></div>
+          <div class="stat-content">
+            <h3>Slots Found</h3>
+            <div class="value">0</div>
+          </div>
+        </div>
+      </div>
+    </div>

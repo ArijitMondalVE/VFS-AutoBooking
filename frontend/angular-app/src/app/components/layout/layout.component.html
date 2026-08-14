@@ -1,0 +1,34 @@
+<div class="app-layout">
+      <aside class="sidebar glass-panel">
+        <div class="logo">
+          <h2>VFS AutoBooking</h2>
+        </div>
+        
+        <nav class="nav-links">
+          <a routerLink="/dashboard" routerLinkActive="active" class="nav-link">
+            <app-icon name="layout-dashboard" size="20" class="icon"></app-icon> Dashboard
+          </a>
+          <a routerLink="/applicants" routerLinkActive="active" class="nav-link">
+            <app-icon name="users" size="20" class="icon"></app-icon> Applicants
+          </a>
+          <a routerLink="/booking-jobs" routerLinkActive="active" class="nav-link">
+            <app-icon name="settings" size="20" class="icon"></app-icon> Booking Jobs
+          </a>
+          <a routerLink="/interventions" routerLinkActive="active" class="nav-link">
+            <app-icon name="shield-alert" size="20" class="icon"></app-icon> Interventions
+          </a>
+        </nav>
+        
+        <div class="user-profile">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <span class="name">{{ auth.currentUser()?.email }}</span>
+            <button class="logout-btn" (click)="logout()">Logout</button>
+          </div>
+        </div>
+      </aside>
+      
+      <main class="main-content">
+        <router-outlet></router-outlet>
+      </main>
+    </div>

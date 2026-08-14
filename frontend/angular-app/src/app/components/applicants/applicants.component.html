@@ -1,0 +1,178 @@
+<div class="applicants-page fade-in">
+      <header class="page-header">
+        <div class="title-section">
+          <h1>Applicants</h1>
+          <p>Manage visa applicant profiles.</p>
+        </div>
+        <button class="btn btn-primary" (click)="openModal()">Add Applicant</button>
+      </header>
+      
+      <div class="glass-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Passport</th>
+              <th>Nationality</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let app of applicants">
+              <td>{{ app.first_name }} {{ app.last_name }}</td>
+              <td>{{ app.email || 'N/A' }}</td>
+              <td>{{ app.passport_number || 'N/A' }}</td>
+              <td>{{ app.nationality || 'N/A' }}</td>
+              <td>
+                <button class="btn-link">Edit</button>
+              </td>
+            </tr>
+            <tr *ngIf="applicants.length === 0">
+              <td colspan="5" class="empty-state">No applicants found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add Applicant Modal -->
+      <div class="modal-backdrop fade-in" *ngIf="showModal" (click)="closeModal()">
+        <div class="modal-content glass-panel" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h2>Add New Applicant</h2>
+            <button class="close-btn" (click)="closeModal()">&times;</button>
+          </div>
+          <form (ngSubmit)="submitApplicant()" #applicantForm="ngForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name*</label>
+                <input type="text" name="first_name" [(ngModel)]="newApplicant.first_name" required class="form-control">
+              </div>
+              <div class="form-group">
+                <label>Last Name*</label>
+                <input type="text" name="last_name" [(ngModel)]="newApplicant.last_name" required class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" [(ngModel)]="newApplicant.email" class="form-control">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Passport Number</label>
+                <input type="text" name="passport_number" [(ngModel)]="newApplicant.passport_number" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>Nationality</label>
+                <div class="custom-dropdown" [class.open]="showNationalityDropdown">
+                  <div class="custom-dropdown-trigger form-control" (click)="toggleNationalityDropdown()">
+                    <span *ngIf="newApplicant.nationality">{{ newApplicant.nationality }}</span>
+                    <span *ngIf="!newApplicant.nationality" class="placeholder">Select Nationality</span>
+                    <i class="dropdown-icon">▼</i>
+                  </div>
+                  <div class="custom-dropdown-menu" *ngIf="showNationalityDropdown">
+                    <ul class="custom-dropdown-list">
+<li (click)="selectNationality('Algeria')" data-index="0" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/dz.png" alt="Algeria flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Algeria</div></li>
+<li (click)="selectNationality('Angola')" data-index="1" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ao.png" alt="Angola flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Angola</div></li>
+<li (click)="selectNationality('Australia')" data-index="2" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/au.png" alt="Australia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Australia</div></li>
+<li (click)="selectNationality('Austria')" data-index="3" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/at.png" alt="Austria flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Austria</div></li>
+<li (click)="selectNationality('Azerbaijan')" data-index="4"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/az.png" alt="Azerbaijan flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Azerbaijan</div></li>
+<li (click)="selectNationality('Azerbaijan (Online eVisa)')" data-index="5"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/az.png" alt="Azerbaijan (Online eVisa) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Azerbaijan (Online eVisa)</div></li>
+<li (click)="selectNationality('Belgium')" data-index="6"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/be.png" alt="Belgium flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Belgium</div></li>
+<li (click)="selectNationality('Brazil')" data-index="7"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/br.png" alt="Brazil flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Brazil</div></li>
+<li (click)="selectNationality('Brazil e-visa')" data-index="8"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/br.png" alt="Brazil e-visa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Brazil e-visa</div></li>
+<li (click)="selectNationality('Bulgaria')" data-index="9"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/bg.png" alt="Bulgaria flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Bulgaria</div></li>
+<li (click)="selectNationality('Canada')" data-index="10"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ca.png" alt="Canada flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Canada</div></li>
+<li (click)="selectNationality('China, People\'s Republic of')" data-index="11"><div class="flag_wrapper"> <div class="flag"> <img src="../assets/images/all-flags.png" alt="" style="left:-700%;top:-200%"> </div> </div> <div class="text">China, People's Republic&nbsp;of</div></li>
+<li (click)="selectNationality('Croatia')" data-index="12"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/hr.png" alt="Croatia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Croatia</div></li>
+<li (click)="selectNationality('Cyprus')" data-index="13"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/cy.png" alt="Cyprus flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Cyprus</div></li>
+<li (click)="selectNationality('Czech Republic')" data-index="14"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/cz.png" alt="Czech Republic flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Czech Republic</div></li>
+<li (click)="selectNationality('Denmark')" data-index="15"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/dk.png" alt="Denmark flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Denmark</div></li>
+<li (click)="selectNationality('Denmark (long stay)')" data-index="16" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/dk.png" alt="Denmark (long stay) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Denmark (long stay)</div></li>
+<li (click)="selectNationality('Dominican Republic')" data-index="17"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/do.png" alt="Dominican Republic flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Dominican Republic</div></li>
+<li (click)="selectNationality('Egypt')" data-index="18"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/eg.png" alt="Egypt flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Egypt</div></li>
+<li (click)="selectNationality('Equatorial Guinea (Online eVisa)')" data-index="19"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/gq.png" alt="Equatorial Guinea (Online eVisa) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Equatorial Guinea (Online eVisa)</div></li>
+<li (click)="selectNationality('Estonia')" data-index="20"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ee.png" alt="Estonia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Estonia</div></li>
+<li (click)="selectNationality('Faroe Islands')" data-index="21"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/fo.png" alt="Faroe Islands flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Faroe Islands</div></li>
+<li (click)="selectNationality('Finland')" data-index="22"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/fi.png" alt="Finland flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Finland</div></li>
+<li (click)="selectNationality('Finland Residence Permit')" data-index="23"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/fi.png" alt="Finland Residence Permit flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Finland Residence Permit</div></li>
+<li (click)="selectNationality('France')" data-index="24"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/fr.png" alt="France flag" style="width:20px; vertical-align: middle;"></div> <div class="text">France</div></li>
+<li (click)="selectNationality('Gambia')" data-index="25"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/gm.png" alt="Gambia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Gambia</div></li>
+<li (click)="selectNationality('Georgia')" data-index="26"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ge.png" alt="Georgia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Georgia</div></li>
+<li (click)="selectNationality('Germany')" data-index="27"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/de.png" alt="Germany flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Germany</div></li>
+<li (click)="selectNationality('Ghana')" data-index="28"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/gh.png" alt="Ghana flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Ghana</div></li>
+<li (click)="selectNationality('Greece')" data-index="29"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/gr.png" alt="Greece flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Greece</div></li>
+<li (click)="selectNationality('Greenland')" data-index="30"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/gl.png" alt="Greenland flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Greenland</div></li>
+<li (click)="selectNationality('Hungary')" data-index="31"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/hu.png" alt="Hungary flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Hungary</div></li>
+<li (click)="selectNationality('Hungary D-visa')" data-index="32"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/hu.png" alt="Hungary D-visa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Hungary D-visa</div></li>
+<li (click)="selectNationality('Iceland')" data-index="33"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/is.png" alt="Iceland flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Iceland</div></li>
+<li (click)="selectNationality('India')" data-index="34"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/in.png" alt="India flag" style="width:20px; vertical-align: middle;"></div> <div class="text">India</div></li>
+<li (click)="selectNationality('Indonesia eVOA')" data-index="35"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/id.png" alt="Indonesia eVOA flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Indonesia eVOA</div></li>
+<li (click)="selectNationality('Ireland')" data-index="36"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ie.png" alt="Ireland flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Ireland</div></li>
+<li (click)="selectNationality('Israel')" data-index="37"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/il.png" alt="Israel flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Israel</div></li>
+<li (click)="selectNationality('Italy')" data-index="38"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/it.png" alt="Italy flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Italy</div></li>
+<li (click)="selectNationality('Italy (Citizenship applications)')" data-index="39"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/it.png" alt="Italy (Citizenship applications) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Italy (Citizenship applications)</div></li>
+<li (click)="selectNationality('Japan')" data-index="40"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/jp.png" alt="Japan flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Japan</div></li>
+<li (click)="selectNationality('Korea, Republic of')" data-index="41"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/kr.png" alt="Korea, Republic of flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Korea, Republic&nbsp;of</div></li>
+<li (click)="selectNationality('Korea, Republic of (North &amp; South)')" data-index="42"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/un.png" alt="Korea, Republic of (North &amp; South) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Korea, Republic&nbsp;of (North &amp; South)</div></li>
+<li (click)="selectNationality('Korea, Republic of (West)')" data-index="43" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/kr.png" alt="Korea, Republic of (West) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Korea, Republic&nbsp;of (West)</div></li>
+<li (click)="selectNationality('Kyrgyzstan')" data-index="44" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/kg.png" alt="Kyrgyzstan flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Kyrgyzstan</div></li>
+<li (click)="selectNationality('Latvia')" data-index="45" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lv.png" alt="Latvia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Latvia</div></li>
+<li (click)="selectNationality('Latvia (Delivery Services)')" data-index="46"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lv.png" alt="Latvia (Delivery Services) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Latvia (Delivery Services)</div></li>
+<li (click)="selectNationality('Lebanon')" data-index="47" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lb.png" alt="Lebanon flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Lebanon</div></li>
+<li (click)="selectNationality('Lesotho')" data-index="48"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ls.png" alt="Lesotho flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Lesotho</div></li>
+<li (click)="selectNationality('Lesotho Permits')" data-index="49"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ls.png" alt="Lesotho Permits flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Lesotho Permits</div></li>
+<li (click)="selectNationality('Liechtenstein')" data-index="50"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/li.png" alt="Liechtenstein flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Liechtenstein</div></li>
+<li (click)="selectNationality('Lithuania')" data-index="51" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lt.png" alt="Lithuania flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Lithuania</div></li>
+<li (click)="selectNationality('Lithuania (E-Resident card)')" data-index="52"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lt.png" alt="Lithuania (E-Resident card) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Lithuania (E-Resident card)</div></li>
+<li (click)="selectNationality('Lithuania TRP and National Visa')" data-index="53"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lt.png" alt="Lithuania TRP and National Visa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Lithuania TRP and National Visa</div></li>
+<li (click)="selectNationality('Luxembourg')" data-index="54"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/lu.png" alt="Luxembourg flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Luxembourg</div></li>
+<li (click)="selectNationality('Malta Long Stay Visa')" data-index="55"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/mt.png" alt="Malta Long Stay Visa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Malta Long Stay Visa</div></li>
+<li (click)="selectNationality('Malta Short Stay Visa')" data-index="56"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/mt.png" alt="Malta Short Stay Visa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Malta Short Stay Visa</div></li>
+<li (click)="selectNationality('Moldova')" data-index="57"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/md.png" alt="Moldova flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Moldova</div></li>
+<li (click)="selectNationality('Monaco')" data-index="58"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/mc.png" alt="Monaco flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Monaco</div></li>
+<li (click)="selectNationality('Montenegro')" data-index="59"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/me.png" alt="Montenegro flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Montenegro</div></li>
+<li (click)="selectNationality('Morocco')" data-index="60"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ma.png" alt="Morocco flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Morocco</div></li>
+<li (click)="selectNationality('Mozambique evisa')" data-index="61"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/mz.png" alt="Mozambique evisa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Mozambique evisa</div></li>
+<li (click)="selectNationality('New Zealand')" data-index="62"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/nz.png" alt="New Zealand flag" style="width:20px; vertical-align: middle;"></div> <div class="text">New Zealand</div></li>
+<li (click)="selectNationality('Niger')" data-index="63"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ne.png" alt="Niger flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Niger</div></li>
+<li (click)="selectNationality('Nigeria')" data-index="64"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ng.png" alt="Nigeria flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Nigeria</div></li>
+<li (click)="selectNationality('Norway')" data-index="65"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/no.png" alt="Norway flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Norway</div></li>
+<li (click)="selectNationality('Oman (Medical Services)')" data-index="66"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/om.png" alt="Oman (Medical Services) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Oman (Medical Services)</div></li>
+<li (click)="selectNationality('Philippines')" data-index="67"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ph.png" alt="Philippines flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Philippines</div></li>
+<li (click)="selectNationality('Poland')" data-index="68"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/pl.png" alt="Poland flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Poland</div></li>
+<li (click)="selectNationality('Portugal')" data-index="69"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/pt.png" alt="Portugal flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Portugal</div></li>
+<li (click)="selectNationality('Qatar')" data-index="70"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/qa.png" alt="Qatar flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Qatar</div></li>
+<li (click)="selectNationality('Romania')" data-index="71"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ro.png" alt="Romania flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Romania</div></li>
+<li (click)="selectNationality('Saudi Arabia, Kingdom of')" data-index="72"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/sa.png" alt="Saudi Arabia, Kingdom of flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Saudi Arabia, Kingdom&nbsp;of</div></li>
+<li (click)="selectNationality('Singapore')" data-index="73"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/sg.png" alt="Singapore flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Singapore</div></li>
+<li (click)="selectNationality('Slovakia')" data-index="74"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/sk.png" alt="Slovakia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Slovakia</div></li>
+<li (click)="selectNationality('Slovenia')" data-index="75"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/si.png" alt="Slovenia flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Slovenia</div></li>
+<li (click)="selectNationality('South Africa')" data-index="76"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/za.png" alt="South Africa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">South Africa</div></li>
+<li (click)="selectNationality('South Africa DHA')" data-index="77" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/za.png" alt="South Africa DHA flag" style="width:20px; vertical-align: middle;"></div> <div class="text">South Africa DHA</div></li>
+<li (click)="selectNationality('South Africa eVisa')" data-index="78"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/za.png" alt="South Africa eVisa flag" style="width:20px; vertical-align: middle;"></div> <div class="text">South Africa eVisa</div></li>
+<li (click)="selectNationality('Suriname (Online eVisa)')" data-index="79"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/sr.png" alt="Suriname (Online eVisa) flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Suriname (Online eVisa)</div></li>
+<li (click)="selectNationality('Sweden')" data-index="80"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/se.png" alt="Sweden flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Sweden</div></li>
+<li (click)="selectNationality('Switzerland')" data-index="81"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ch.png" alt="Switzerland flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Switzerland</div></li>
+<li (click)="selectNationality('Thailand')" data-index="82"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/th.png" alt="Thailand flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Thailand</div></li>
+<li (click)="selectNationality('The Netherlands')" data-index="83" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/nl.png" alt="The Netherlands flag" style="width:20px; vertical-align: middle;"></div> <div class="text">The Netherlands</div></li>
+<li (click)="selectNationality('Turkiye')" data-index="84" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/tr.png" alt="Turkiye flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Turkiye</div></li>
+<li (click)="selectNationality('Ukraine')" data-index="85" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ua.png" alt="Ukraine flag" style="width:20px; vertical-align: middle;"></div> <div class="text">Ukraine</div></li>
+<li (click)="selectNationality('United Arab Emirates')" data-index="86" class=""><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/ae.png" alt="United Arab Emirates flag" style="width:20px; vertical-align: middle;"></div> <div class="text">United Arab Emirates</div></li>
+<li (click)="selectNationality('United Kingdom')" data-index="87"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom flag" style="width:20px; vertical-align: middle;"></div> <div class="text">United Kingdom</div></li>
+<li (click)="selectNationality('United States of America')" data-index="88"><div class="flag_wrapper" style="display:flex; align-items:center; margin-right:8px;"><img src="https://flagcdn.com/w20/us.png" alt="United States of America flag" style="width:20px; vertical-align: middle;"></div> <div class="text">United States of America</div></li>
+</ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+              <button type="submit" class="btn btn-primary" [disabled]="!applicantForm.valid || isSubmitting">
+                {{ isSubmitting ? 'Saving...' : 'Save Applicant' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>

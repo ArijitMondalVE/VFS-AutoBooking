@@ -1,0 +1,36 @@
+<div class="interventions-page fade-in">
+      <header class="page-header">
+        <h1>Human Interventions</h1>
+        <p>Solve CAPTCHAs, OTPs, and Cloudflare challenges requested by the Playwright workers.</p>
+        <button class="btn btn-primary" (click)="loadInterventions()">Refresh</button>
+      </header>
+      
+      <div class="interventions-grid">
+        <div *ngFor="let intervention of interventions" class="intervention-card glass-panel warning-border">
+          <div class="card-header">
+            <span class="badge badge-warning">{{ intervention.type }}</span>
+            <span class="time-left">Expires in: 15m</span>
+          </div>
+          
+          <div class="card-body">
+            <p class="message">{{ intervention.metadata_payload?.message || 'Action required.' }}</p>
+            
+            <div class="image-container" *ngif="intervention.metadata_payload?.image">
+              <!-- In a real app, bind the base64 image here -->
+              <div class="placeholder-img">CAPTCHA IMAGE</div>
+            </div>
+            
+            <div class="input-section">
+              <input type="text" class="input-field" placeholder="Enter solution..." [(ngModel)]="solutions[intervention.id]">
+              <button class="btn btn-success" (click)="solve(intervention)">Submit</button>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngIf="interventions.length === 0" class="empty-state glass-panel">
+          <div class="icon"><app-icon name="sparkles" size="48"></app-icon></div>
+          <h3>All Clear!</h3>
+          <p>There are no pending interventions requiring human action.</p>
+        </div>
+      </div>
+    </div>

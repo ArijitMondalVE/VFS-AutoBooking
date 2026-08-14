@@ -1,0 +1,44 @@
+<div class="jobs-page fade-in">
+      <header class="page-header">
+        <h1>Booking Jobs</h1>
+        <p>Monitor and control active automation jobs.</p>
+      </header>
+      
+      <div class="glass-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Applicant</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>State</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let job of jobs">
+              <td>{{ job.booking_group_id | slice:0:8 }}</td>
+              <td>{{ job.applicant_id | slice:0:8 }}</td>
+              <td>{{ job.location?.name || 'Unknown' }}</td>
+              <td>
+                <span class="badge" [ngClass]="getStatusBadgeClass(job.status)">
+                  {{ job.status }}
+                </span>
+              </td>
+              <td>
+                <span class="state-text">{{ job.automation_state }}</span>
+              </td>
+              <td class="actions">
+                <button *ngIf="job.status === 'DRAFT' || job.status === 'STOPPED'" class="btn btn-success" (click)="startJob(job.id)"><app-icon name="play" size="16"></app-icon> Start</button>
+                <button *ngIf="job.status === 'IN_PROGRESS'" class="btn btn-warning" (click)="pauseJob(job.id)"><app-icon name="pause" size="16"></app-icon> Pause</button>
+                <button *ngIf="job.status === 'IN_PROGRESS' || job.status === 'MANUAL_ACTION_REQUIRED'" class="btn btn-danger" (click)="stopJob(job.id)"><app-icon name="square" size="16"></app-icon> Stop</button>
+              </td>
+            </tr>
+            <tr *ngIf="jobs.length === 0">
+              <td colspan="6" class="empty-state">No booking jobs found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
