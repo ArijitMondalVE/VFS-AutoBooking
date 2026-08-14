@@ -10,7 +10,7 @@ class Applicant(Base, UUIDMixin, TimestampMixin):
     first_name: Mapped[str] = mapped_column(String(255), nullable=False)
     last_name: Mapped[str] = mapped_column(String(255), nullable=False)
     date_of_birth: Mapped[date] = mapped_column(Date, nullable=True)
-    nationality: Mapped[str] = mapped_column(String(3), nullable=True) # ISO alpha-3
+    nationality: Mapped[str] = mapped_column(String(100), nullable=True) # Full country name
     passport_number: Mapped[str] = mapped_column(String(50), nullable=True)
     passport_expiry: Mapped[date] = mapped_column(Date, nullable=True)
     email: Mapped[str] = mapped_column(String(255), nullable=True)
